@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src https:; form-action 'self' https:; base-uri 'self'; upgrade-insecure-requests">
+
+  <!-- Clickjacking protection (replacement for X-Frame-Options, which can't be set in a meta tag) -->
+  <script>
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location;
+      }
+    } catch (e) {}
+  </script>
   <title>Indonesia | OanaTravels</title>
   <meta name="description" content="Browse digital maps, the country pack, and travel guide for Indonesia on OanaTravels.">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
